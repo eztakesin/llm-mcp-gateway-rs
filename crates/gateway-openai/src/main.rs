@@ -35,13 +35,13 @@ async fn main() -> Result<()> {
 
     // docs MCP
     let mut docs_env: HashMap<String, String> = std::env::vars().collect();
-    docs_env.insert("INDEX_DIR".to_string(), cfg.docs_index_dir.clone());
+    docs_env.insert("INDEX_DIR".to_string(), cfg.index_dir.clone());
 
     let docs_mcp = McpStdioClient::spawn(
         "docs-mcp",
         cfg.mcp_protocol_version.clone(),
-        cfg.docs_mcp_py.clone(),
-        vec![cfg.docs_mcp_script.clone()],
+        cfg.docs_mcp_command.clone(),
+        cfg.docs_mcp_args.clone(),
         docs_env,
         vec![],
     )
@@ -52,13 +52,14 @@ async fn main() -> Result<()> {
     let mut oracle_env: HashMap<String, String> = std::env::vars().collect();
     oracle_env.insert("TNS_ADMIN".to_string(), cfg.tns_admin.clone());
     oracle_env.insert("ORACLE_CONNECTION_STRING".to_string(), cfg.oracle_connection_string.clone());
-    oracle_env.insert("READ_ONLY_MODE".to_string(), cfg.read_only_mode.clone());
-    oracle_env.insert("CACHE_DIR".to_string(), cfg.cache_dir.clone());
+    oracle_env.insert("READ_ONLY_MODE".to_string(), cfg.oracle_read_only_mode.clone());
+    oracle_env.insert("CACHE_DIR".to_string(), cfg.oracle_cache_dir.clone());
+
 
     let oracle_mcp = McpStdioClient::spawn(
         "oracle-mcp",
         cfg.mcp_protocol_version.clone(),
-        cfg.oracle_mcp_uv.clone(),
+        cfg.oracle_mcp_command.clone(),
         vec![
             "--directory".to_string(),
             cfg.oracle_mcp_dir.clone(),

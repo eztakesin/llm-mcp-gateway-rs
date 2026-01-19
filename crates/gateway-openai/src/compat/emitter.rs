@@ -99,7 +99,7 @@ fn make_output_item_added_stub(item: &Value) -> Value {
     }
 }
 
-/// 返回的 events 中 `sequence_number` 从 0 开始（和 Python emitter 一致）
+/// 返回的 events 中 `sequence_number` 从 0 开始
 pub fn emit_compat_sse_events(final_resp: &Value) -> Vec<Value> {
     let final_resp = drop_nulls(final_resp.clone());
 

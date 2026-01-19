@@ -6,7 +6,7 @@ use serde_json::json;
 use crate::state::AppState;
 
 pub async fn health(State(state): State<Arc<AppState>>) -> impl IntoResponse {
-    let idx_ok = Path::new(&state.cfg.docs_index_dir).join("index.sqlite").exists();
+    let idx_ok = Path::new(&state.cfg.index_dir).join("index.sqlite").exists();
 
     Json(json!({
         "ok": true,
