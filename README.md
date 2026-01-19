@@ -74,6 +74,8 @@ This project is an **OpenAI-style gateway** (focused on `/v1/responses`). It spa
 
 ## Architecture / 架构
 
+[Architecture / 架构](./architecture.png)
+
 ---
 
 ## Prerequisites / 依赖与前置条件
